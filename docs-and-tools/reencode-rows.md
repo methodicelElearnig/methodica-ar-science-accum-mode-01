@@ -1,0 +1,21 @@
+| op | file | bytes before | bytes after | px before | px after | box | parameters | verdict |
+|---|---|---|---|---|---|---|---|---|
+| resize+reencode | `methodica-science-accum-mode-01-01/assets/img/menu.jpg` | 160,052 | 100,317 | 1087x1447 | 896x1193 | 448x596 | LANCZOS 1087x1447 -> 896x1193 (2 x box 448x596); Pillow JPEG q82 progressive optimize, EXIF dropped | written |
+| resize+reencode | `methodica-science-accum-mode-01-01/assets/img/puddle.jpg` | 138,379 | 106,615 | 1100x734 | 976x651 | 488x275 | LANCZOS 1100x734 -> 976x651 (2 x box 488x275); Pillow JPEG q82 progressive optimize, EXIF dropped | written |
+| reencode | `methodica-science-accum-mode-01-01/assets/img/waiter.jpg` | 216,724 | 216,724 | 1672x941 | 1672x941 | 1280x886 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| reencode | `methodica-science-accum-mode-01-02/assets/img/end-lose.jpg` | 136,166 | 136,166 | 1672x941 | 1672x941 | 1280x886 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| reencode | `methodica-science-accum-mode-01-02/assets/img/end-win.jpg` | 143,607 | 143,607 | 1672x941 | 1672x941 | 1280x886 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| reencode | `methodica-science-accum-mode-01-02/assets/img/lava-poster.jpg` | 111,917 | 111,917 | 960x540 | 960x540 | 720x405 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| reencode | `methodica-science-accum-mode-01-02/assets/img/nim-cold.jpg` | 174,640 | 174,640 | 1400x788 | 1400x788 | 869x489 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| reencode | `methodica-science-accum-mode-01-02/assets/img/nim-hot.jpg` | 176,076 | 176,076 | 1400x788 | 1400x788 | 869x489 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| reencode | `methodica-science-accum-mode-01-03/assets/img/lab-melting.jpg` | 131,775 | 131,775 | 1240x681 | 1240x681 | 620x341 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| reencode | `methodica-science-accum-mode-01-03/assets/img/landscape.jpg` | 405,399 | 405,399 | 1760x784 | 1760x784 | 880x392 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| reencode | `methodica-science-accum-mode-01-05/assets/img/factory-wave.jpg` | 257,074 | 257,074 | 1774x887 | 1774x887 | 1280x886 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| reencode | `methodica-science-accum-mode-01-05/assets/img/factory.jpg` | 270,565 | 270,565 | 1672x941 | 1672x941 | 1280x886 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| resize+quantize | `methodica-science-accum-mode-01-06/assets/img/bottle-frozen.png` | 197,410 | 27,510 | 235x700 | 124x369 | 62x184 | LANCZOS 235x700 -> 124x369 (2 x box 62x184); libimagequant 256 colours, dither 1.0, quality 70-95; oxipng -o4 --strip safe | written |
+| resize+quantize | `methodica-science-accum-mode-01-06/assets/img/bottle.png` | 255,347 | 26,391 | 235x700 | 124x369 | 62x184 | LANCZOS 235x700 -> 124x369 (2 x box 62x184); libimagequant 256 colours, dither 1.0, quality 70-95; oxipng -o4 --strip safe | written |
+| reencode | `methodica-science-accum-mode-01-06/assets/img/closing.jpg` | 238,441 | 238,441 | 1777x885 | 1777x885 | 1280x886 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| quantize | `methodica-science-accum-mode-01-06/assets/img/freezer.png` | 242,052 | 81,810 | 593x531 | 593x531 | 340x304 | libimagequant 256 colours, dither 1.0, quality 70-95; oxipng -o4 --strip safe | written |
+| reencode | `methodica-science-accum-mode-01-06/assets/img/story.jpg` | 223,886 | 223,886 | 1778x885 | 1778x885 | 1280x886 | Pillow JPEG q82 progressive optimize, EXIF dropped | kept (no gain) |
+| resize+quantize | `unit-assets/img/character-grey.png` | 559,031 | 69,509 | 616x700 | 364x414 | 182x171 | LANCZOS 616x700 -> 364x414 (2 x box 182x171); libimagequant 256 colours, dither 1.0, quality 70-95; oxipng -o4 --strip safe | written |
+| resize+quantize | `unit-assets/img/character-wheel.png` | 781,066 | 67,095 | 673x760 | 364x411 | 182x171 | LANCZOS 673x760 -> 364x411 (2 x box 182x171); libimagequant 256 colours, dither 1.0, quality 70-95; oxipng -o4 --strip safe | written |

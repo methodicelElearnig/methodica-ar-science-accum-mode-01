@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الانتقالات بين حالات المادة (الهدف 27)</title>
+<!-- The shared xAPI library is fetched by unit-js/50-loader.js from the end of the body, after the parser
+     has queued the page's media; preloading it from the head puts it FIRST in the queue
+     (BOOT-AND-RESUME-HARDENING §2.3). The href must equal what 50-loader.js builds (no ?v=, no
+     crossorigin) or the browser fetches it twice; the letter changes together with LIB720 there. -->
+<link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapiwrapper.min.js">
+<link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapi-720-l.js">
+<link rel="preconnect" href="https://kata.cet.ac.il">
+<link rel="stylesheet" href="../unit-assets/fonts/fonts.css?v=2026122402">
+  <link rel="stylesheet" href="../unit-css/styles.css?v=2026122402">
+</head>
+<body data-subject-theme="science">
+<!-- Boot cover (Documentation/reporting-and-resume §8.11). A SIBLING of #stage, not inside the
+     scaled #app, inline-styled so a stale stylesheet cannot leave it useless. It hides the first
+     screen until the resume decision is known; 40-resume.js dropBootCover() removes it from every
+     exit path of 50-loader.js. The inline net below needs no other file: it lifts the cover
+     after 800ms - or, while a restore may be in flight (window.__resumeInFlight), waits for it up
+     to a hard 6s ceiling. -->
+<div id="boot-cover" style="position:fixed;inset:0;z-index:9999;background:#fff"></div>
+<script>
+(function () {
+  /* A Kata launch (registration in the query) may have a document to restore: raise the flag HERE,
+     before any script is fetched. Without a registration (local, dev) the 800 ms behaviour is unchanged. */
+  if (/[?&]registration=/.test(location.search)) window.__resumeInFlight = true;
+  var t0 = Date.now();
+  function tick() {
+    var c = document.getElementById('boot-cover');
+    if (!c || !c.parentNode) return;
+    if (window.__resumeInFlight && Date.now() - t0 < 6000) { setTimeout(tick, 100); return; }
+    c.parentNode.removeChild(c);
+  }
+  setTimeout(tick, 800);
+})();
+</script>
+<div id="stage">
+<div id="app">
+  
+  <!-- Report/issue flag - the APPROVED chrome, copied verbatim from
+       shared/720-core/chrome/chrome-snippets.html. Do not restyle, do not
+       rebuild. The old PNG pair is gone: its hover export was a stale
+       SCIENCE-mode render (#019DE5), which is what made hover look wrong in
+       a maths unit. The glyph is live SVG driven by currentColor. -->
+  <button class="flag-btn" id="flag-btn" type="button" aria-label="هل وجدتم مشكلة؟">
+        <span class="flag-btn-icon">
+          <span class="flag-btn-glyph" aria-hidden="true">
+            <svg class="flag-btn-glyph-pole" viewBox="0 0 0.794329 17.0005" preserveAspectRatio="none" fill="none">
+              <path
+                d="M0.397164 17C0.177722 17 0 16.8239 0 16.6065V0.393501C0 0.176082 0.177722 0 0.397164 0C0.616607 0 0.794329 0.176082 0.794329 0.393501V16.607C0.794329 16.8245 0.616607 17.0005 0.397164 17.0005V17Z"
+                fill="currentColor" />
+            </svg>
+            <svg class="flag-btn-glyph-banner" viewBox="0 0 12 9.31542" preserveAspectRatio="none" fill="none">
+              <path
+                d="M2.76227 9.31542C1.91972 9.31542 1.06958 9.15545 0.213483 8.71363C0.0823588 8.64599 0 8.51124 0 8.36469V0.950975C0 0.814619 0.0715221 0.687925 0.188558 0.615989C0.305594 0.54459 0.45189 0.537611 0.574886 0.598811C0.577053 0.599884 0.578679 0.600958 0.580846 0.602032C2.31309 1.49586 4.05563 1.046 5.90003 0.569821C7.80946 0.0770055 9.78336 -0.431915 11.7865 0.601495C11.9176 0.669136 12 0.803882 12 0.950438V8.36415C12 8.4946 11.9344 8.617 11.8255 8.69001C11.7166 8.76302 11.5774 8.77805 11.4555 8.72974C11.443 8.7249 11.4311 8.71954 11.4197 8.71363C9.68745 7.8198 7.94491 8.26967 6.10051 8.7453C5.00709 9.02714 3.89199 9.31489 2.76281 9.31489L2.76227 9.31542ZM0.793787 8.11935C2.45559 8.87307 4.13094 8.44038 5.90003 7.98407C7.62469 7.53903 9.40191 7.08057 11.2062 7.75806V1.19631C9.54441 0.442591 7.86906 0.875281 6.09997 1.33159C4.37531 1.77663 2.59755 2.23509 0.793787 1.5576V8.11935Z"
+                fill="currentColor" />
+            </svg>
+          </span>
+        </span>
+        <span class="flag-btn-label">هل وجدتم مشكلة؟</span>
+      </button>
+
+  <!-- SCREENS - רכיב 1 · ללמוד משהו חדש · שקופיות 3-20 · מסכים 0-15 (KICKOFF.md) -->
+
+  <!-- ══ S0 - deck slide 3 · TwoOptionSelection (library template): the WHEELCHAIR monster on the right, the GREY one on
+       the left (notes: "שם התמונה בצד ימין: כיסא גלגלים / בצד שמאל: עומד אפור"). Cards stay white when picked (standing).
+       Elad 01.12: each card plays a CLIP of its monster (monsters library: wheel holding-bag / grey thinking, cropped, white ground). ══ -->
+  <section class="screen am-select" data-screen="0" id="s0">
+    <div class="select-content">
+      <div class="select-head">
+        <h1 class="select-title">مَن سيرافقنا في التعلّم؟</h1>
+        <p class="select-lead">اختاروا شخصية</p>
+      </div>
+      <div class="option-cards" role="radiogroup" aria-label="اختاروا شخصية">
+        <div class="option-card" role="radio" aria-checked="false" tabindex="0" data-value="character-grey" aria-label="وحش رمادي مكسوّ بالفرو يضع نظّارات، واقفًا" onclick="selectOption(this)">
+          <div class="option-card-img"><video class="option-card-video" src="../unit-assets/video/grey-select.mp4?v=2026122402" poster="../unit-assets/img/character-grey.png?v=2026122402" autoplay loop muted playsinline preload="auto" aria-label="وحش رمادي مكسوّ بالفرو يضع نظّارات سوداء، يقف ويفكّر" data-no-zoom></video></div>
+        </div>
+        <div class="option-card" role="radio" aria-checked="false" tabindex="0" data-value="character-wheel" aria-label="وحش فيروزي مكسوّ بالفرو يضع نظّارات، يجلس على كرسي متحرّك" onclick="selectOption(this)">
+          <div class="option-card-img"><video class="option-card-video" src="../unit-assets/video/wheel-select.mp4?v=2026122402" autoplay loop muted playsinline preload="auto" aria-label="وحش فيروزي مكسوّ بالفرو يضع نظّارات، يجلس على كرسي متحرّك ويبتسم" data-no-zoom></video></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-continue" id="s0-continue" disabled onclick="advanceScreen()">اخترتُ</button>
+  </section>
+
+  <!-- ══ S1 - deck slide 4 · VideoWatchAndContinue: the two-line title + lead centred, the opening video. Elad 01.12: the
+       produced clip is the YouTube link from the new deck's notes (4baPm5-Vcg8) - embedded with the approved pattern
+       (youtube-nocookie iframe in .video-frame, as percent-08 / read-visual-rep-02), 16:9, centred. An embed cannot report
+       its end, so המשך is open; leaving the screen stops the player (amYtLeave). ══ -->
+  <section class="screen pm-watch am-watch" data-screen="1" id="s1">
+    <h1 class="pm-watch-title">أهلًا وسهلًا<br>بكنّ وبكم في مطعم «ما الحالة؟ (حالة المادة)»</h1>
+    <p class="pm-watch-lead">شغّلوا الفيديو</p>
+    <div class="video-frame am-yt" data-no-zoom>
+      <iframe data-yt id="s1-yt" data-src="https://www.youtube-nocookie.com/embed/4baPm5-Vcg8?rel=0&amp;modestbranding=1&amp;hl=ar&amp;enablejsapi=1&amp;playsinline=1"
+        title="فيديو الافتتاح: نادل وزبونة في مطعم «ما الحالة؟ (حالة المادة)»" allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <button class="btn-continue" id="s1-continue" disabled onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(0)">رجوع</button>
+  </section>
+
+  <!-- ══ S2 - deck slide 6 · SingleChoiceQuestion on the menu: the four menu lines are the options (live text over the
+       producer menu "תפריט מה המצב בגווני ים", whose bands are empty). Notes: no feedback, no hint - a pick only marks
+       the line and opens המשך. Order top -> bottom off the rendered page. ══ -->
+  <section class="screen am-menu-screen" data-screen="2" id="s2">
+    <div class="am-menu-copy"><p>أيّ الخيارات كنتم ستختارون مكان يمنى؟</p><p><strong>اضغطوا على اختياركم في القائمة.</strong></p></div>
+    <div class="am-menu" role="radiogroup" aria-label="قائمة مطعم «ما الحالة؟ (حالة المادة)»">
+      <img loading="lazy" src="assets/img/menu.jpg?v=2026122402" alt="قائمة مطعم «ما الحالة؟ (حالة المادة)»: أربعة أسطر، وبجانب كل سطر رسم لكوب" data-no-zoom>
+      <button type="button" class="am-menu-opt" role="radio" aria-checked="false" data-id="a" style="left:15.7%;top:34.5%;width:66.3%;height:9.2%" onclick="amMenuPick(this)">جليد متجمّد</button>
+      <button type="button" class="am-menu-opt" role="radio" aria-checked="false" data-id="b" style="left:17.2%;top:48.5%;width:67.3%;height:9.2%" onclick="amMenuPick(this)">جليد متسامٍ</button>
+      <button type="button" class="am-menu-opt" role="radio" aria-checked="false" data-id="c" style="left:15.1%;top:62.7%;width:67.7%;height:9.6%" onclick="amMenuPick(this)">جليد منصهر</button>
+      <button type="button" class="am-menu-opt" role="radio" aria-checked="false" data-id="d" style="left:17.4%;top:77.7%;width:68.5%;height:9.7%" onclick="amMenuPick(this)">جليد مترسّب</button>
+    </div>
+    <button class="btn-continue" id="s2-continue" disabled onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(1)">رجوع</button>
+  </section>
+
+  <!-- ══ S3 - deck slide 7 · FullImageWithTextOverlay - A + narration ("יעד 27 שקף 7"): the waiter photo fills the stage
+       to the bar line, the white card on the LEFT (the deck's side - the waiter stands on the right). ══ -->
+  <section class="screen mc-story pm-story am-story" data-screen="3" id="s3" data-flag="high">
+    <div class="fio-stage"><img loading="lazy" class="fio-img" src="assets/img/waiter.jpg?v=2026122402" alt="نادل مبتسم يقف عند مدخل مطعم «ما الحالة؟ (حالة المادة)» ويمسك دفتر طلبات" data-no-zoom></div>
+    <div class="fio-card mc-story-card pm-story-card">
+      <p>الطلب في الطريق...<br>لكن قبل أن يصل، يُستحسن أن تفهموا ماذا طلبتم أصلًا.</p>
+      <p class="pm-story-gap">نحن نعرف حالات المادة الثلاث:<br>صلب، سائل وغاز.<br>لكن كيف تنتقل المادة من حالة إلى أخرى؟<br><strong>سنتعلّم عن ذلك في هذه الوحدة، ونتعرّف على أسماء الانتقالات ونستعين بنموذج يساعدنا<br>على وصفها وتفسيرها.</strong></p>
+    </div>
+    <button class="btn-continue" id="s3-continue" onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(2)">رجوع</button>
+  </section>
+
+  <!-- ══ S4 - deck slide 8 · TextWithCallout - the MODEL + narration ("יעד 27 שקף 8"). Live diagram (deck shapes): three
+       states right -> left מוצק / נוזל / גז, cooling transitions blue, heating transitions red; each of the six pills opens
+       its popup screen (5-10). The word "מודל" opens the definition box. המשך: see amHubNext (the two recommendations). ══ -->
+  <section class="screen am-hub" data-screen="4" id="s4">
+    <div class="am-hub-copy">
+      <p>أمامكم <span class="tooltip-word">نموذج<span class="term-info" tabindex="0" role="button" aria-label="النموذج العلمي هو تمثيل مبسّط لجسم أو نظام أو ظاهرة، يساعدنا على وصفها أو فهمها أو تفسيرها."><svg class="term-info-i" aria-hidden="true" width="15" height="15" viewBox="0 0 15 15" fill="none"><rect width="15" height="15" rx="7.5" fill="#019DE5"/><path d="M7.12194 12.3271C6.88994 12.3271 6.69394 12.2931 6.53394 12.2251C6.37794 12.1571 6.26394 12.0631 6.19194 11.9431C6.11994 11.8191 6.09394 11.6731 6.11394 11.5051C6.13394 11.3251 6.16194 11.1051 6.19794 10.8451C6.23794 10.5851 6.27994 10.2931 6.32394 9.9691C6.37194 9.6451 6.42394 9.2951 6.47994 8.9191C6.53594 8.5431 6.58994 8.1511 6.64194 7.7431C6.69794 7.3351 6.75394 6.9191 6.80994 6.4951L6.11394 6.1651L6.19794 5.6911L8.27994 5.3971L8.57394 5.5351L7.78194 10.9951C7.76194 11.1391 7.76994 11.2491 7.80594 11.3251C7.84194 11.3971 7.89994 11.4331 7.97994 11.4331C8.05194 11.4331 8.12994 11.4111 8.21394 11.3671C8.30194 11.3191 8.41394 11.2391 8.54994 11.1271L8.70594 11.4931C8.66194 11.5531 8.57194 11.6491 8.43594 11.7811C8.30394 11.9131 8.12794 12.0371 7.90794 12.1531C7.68794 12.2691 7.42594 12.3271 7.12194 12.3271ZM7.84194 4.5931C7.60594 4.5931 7.40394 4.5051 7.23594 4.3291C7.07194 4.1531 6.99594 3.9471 7.00794 3.7111C7.01994 3.4191 7.11594 3.1731 7.29594 2.9731C7.47994 2.7731 7.72594 2.6731 8.03394 2.6731C8.29794 2.6731 8.50794 2.7591 8.66394 2.9311C8.81994 3.0991 8.89594 3.2931 8.89194 3.5131C8.88794 3.8171 8.79794 4.0731 8.62194 4.2811C8.44594 4.4891 8.18594 4.5931 7.84194 4.5931Z" fill="white"/></svg><span class="term-tooltip" role="tooltip">النموذج العلمي هو تمثيل مبسّط لجسم أو نظام أو ظاهرة، يساعدنا على وصفها أو فهمها أو تفسيرها.</span></span></span> يصف <strong>الانتقالات بين حالات المادة</strong> نتيجة <strong class="am-hot">التسخين</strong> أو <strong class="am-cold">التبريد</strong>.</p>
+      <p>بين كل حالتين من حالات المادة تحدث <strong>عملية انتقال</strong> من نوع معيّن.</p>
+      <p><strong>اضغطوا على الانتقالات لتتعلّموا عنها.</strong></p>
+    </div>
+        <div class="am-model" data-no-zoom>
+      <svg class="am-model-lines" viewBox="0 0 1000 300" aria-hidden="true">
+        <defs>
+          <marker id="am-ah-cold" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 9 9"><path d="M0 0L9 4.5L0 9z" fill="#1F5FBF"/></marker>
+          <marker id="am-ah-hot" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 9 9"><path d="M0 0L9 4.5L0 9z" fill="#E8121B"/></marker>
+        </defs>
+        <g fill="none" stroke-width="3">
+          <path d="M82 108V52a20 20 0 0 1 20-20H890a20 20 0 0 1 20 20V92" stroke="#1F5FBF" stroke-dasharray="7 6" stroke-width="2"/>
+          <path d="M900 90h20l-10 16z" fill="#1F5FBF" stroke="none"/>
+          <path d="M910 200V255a20 20 0 0 1-20 20H102a20 20 0 0 1-20-20V218" stroke="#E8121B" stroke-dasharray="7 6" stroke-width="2"/>
+          <path d="M72 220h20l-10-16z" fill="#E8121B" stroke="none"/>
+          <path d="M182 136H388" stroke="#1F5FBF"/><path d="M386 126l20 10-20 10z" fill="#1F5FBF" stroke="none"/>
+          <path d="M598 136H808" stroke="#1F5FBF"/><path d="M806 126l20 10-20 10z" fill="#1F5FBF" stroke="none"/>
+          <path d="M826 184H612" stroke="#E8121B"/><path d="M614 174l-20 10 20 10z" fill="#E8121B" stroke="none"/>
+          <path d="M406 184H196" stroke="#E8121B"/><path d="M198 174l-20 10 20 10z" fill="#E8121B" stroke="none"/>
+        </g>
+      </svg>
+      <div class="am-state" style="left:838px"><span>صلب</span><img loading="lazy" src="../unit-assets/img/state-solid.png?v=2026122402" alt="" style="width:62px;right:-22px;top:-30px"></div>
+      <div class="am-state" style="left:50%;transform:translateX(-50%)"><span>سائل</span><img loading="lazy" src="../unit-assets/img/state-liquid.png?v=2026122402" alt="" style="width:34px;right:-4px;top:-22px"></div>
+      <div class="am-state" style="left:15px"><span>غاز</span><img loading="lazy" src="../unit-assets/img/state-gas.png?v=2026122402" alt="" style="width:58px;right:-24px;top:-32px"></div>
+      <button type="button" class="am-tr am-tr--cold" data-target="9" data-name="ترسّب" style="left:50%;transform:translateX(-50%);top:10px" onclick="amHubOpen(9)">ترسّب</button>
+      <button type="button" class="am-tr am-tr--cold" data-target="5" data-name="تجمّد" style="left:652px;top:114px" onclick="amHubOpen(5)">تجمّد</button>
+      <button type="button" class="am-tr am-tr--hot" data-target="8" data-name="انصهار" style="left:652px;top:162px" onclick="amHubOpen(8)">انصهار</button>
+      <button type="button" class="am-tr am-tr--cold" data-target="10" data-name="تكاثف" style="left:237px;top:114px" onclick="amHubOpen(10)">تكاثف</button>
+      <button type="button" class="am-tr am-tr--hot" data-target="7" data-name="تبخّر" style="left:237px;top:162px" onclick="amHubOpen(7)">تبخّر</button>
+      <button type="button" class="am-tr am-tr--hot" data-target="6" data-name="تسامٍ" style="left:50%;transform:translateX(-50%);top:253px" onclick="amHubOpen(6)">تسامٍ</button>
+    </div>
+    <div class="am-nag" data-nag="1" role="status"><strong>لحظة فقط...</strong><br>بعد قليل سنحتاج إلى هذه المعرفة<br>في التدريب، يُستحسن أن تقرؤوا عن بقية<br>الانتقالات بين حالات المادة.</div>
+    <div class="am-nag" data-nag="2" role="status"><strong>جهد صغير آخر...</strong><br>يُنصح بالقراءة عن كل الانتقالات<br>بين حالات المادة، فهذا سيساعدكم لاحقًا</div>
+    <button class="btn-continue" id="s4-continue" onclick="amHubNext()">متابعة</button>
+    <button class="btn-back" onclick="goTo(3)">رجوع</button>
+  </section>
+
+  <!-- ══ S5-S10 - deck slides 9, 10, 12, 13, 14, 15 · PopupPage Text: one popup screen per transition, opened from the
+       model (S4) and returning to it. Title in the transition's colour (cooling blue / heating red), copy right, the
+       phenomenon video LEFT in THE video box (stock clips; videos gate nothing here). Deck 12 has no clip yet (the notes
+       ask to generate one from the still) - the still is shown. ══ -->
+  <section class="screen am-pop am-pop--cold" data-screen="5" id="s5">   <!-- deck 9 -->
+    <div class="am-pop-card" role="dialog" aria-modal="true" aria-labelledby="s5-pop-title">
+      <button type="button" class="am-pop-x" aria-label="إغلاق" onclick="amPopClose()"><img src="../unit-assets/img/popup-close-x.svg" width="16" height="16" alt=""></button>
+      <h1 class="am-pop-title" id="s5-pop-title">تجمّد</h1>
+      <div class="am-pop-copy"><p>الانتقال من الحالة السائلة إلى الصلبة يُسمّى <strong>التجمّد</strong><br>(أو التصلّب).</p><p class="am-pop-gap">مثلًا، في الأماكن الباردة جدًا، مع انخفاض<br>درجة الحرارة، يتجمّد الماء في البحيرات أو البحار<br>ويتحوّل إلى جليد.</p></div>
+      <div class="mu-vid-box am-pop-vid">
+        <video class="mu-vid" id="s5-video" data-src="assets/video/freezing.mp4?v=2026122402" data-poster="assets/img/freezing-poster.jpg?v=2026122402" preload="none" playsinline muted aria-label="فيديو: كتل جليد تطفو على سطح ماء متجمّد جزئيًا" onclick="muVidToggle(5)" data-no-zoom></video>
+        <button type="button" class="mu-vc" id="s5-vc" aria-label="تشغيل الفيديو" onclick="muVidToggle(5)">
+          <svg class="vc-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          <svg class="vc-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="2" fill="currentColor"/></svg>
+          <svg class="vc-ico-restart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 18.6a6.6 6.6 0 1 0-6.4-8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2.6 9.6h6.6L5.9 14z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </div>
+      </section>
+
+  <section class="screen am-pop am-pop--hot" data-screen="6" id="s6">   <!-- deck 10 -->
+    <div class="am-pop-card" role="dialog" aria-modal="true" aria-labelledby="s6-pop-title">
+      <button type="button" class="am-pop-x" aria-label="إغلاق" onclick="amPopClose()"><img src="../unit-assets/img/popup-close-x.svg" width="16" height="16" alt=""></button>
+      <h1 class="am-pop-title" id="s6-pop-title">تسامٍ</h1>
+      <div class="am-pop-copy"><p>الانتقال من الحالة الصلبة مباشرة إلى الحالة الغازية،<br>يُسمّى <strong>التسامي.</strong><br><strong>هذا انتقال نادر نسبيًا.</strong><br>عادةً، عندما نسخّن مادة صلبة، تنصهر<br>أولًا إلى سائل وبعد ذلك فقط تتحوّل إلى غاز.</p><p class="am-pop-gap">شاهدوا الفيديو لتروا ظواهر مثيرة<br>تتضمّن عملية تسامٍ.</p></div>
+      <div class="video-frame am-yt am-pop-vid" data-no-zoom>
+        <iframe data-yt data-src="https://www.youtube-nocookie.com/embed/X-5ckUtgUvw?rel=0&amp;modestbranding=1&amp;hl=ar&amp;playsinline=1"
+          title="فيديو: ظواهر التسامي" allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+      </section>
+
+  <section class="screen am-pop am-pop--hot" data-screen="7" id="s7">   <!-- deck 12 -->
+    <div class="am-pop-card" role="dialog" aria-modal="true" aria-labelledby="s7-pop-title">
+      <button type="button" class="am-pop-x" aria-label="إغلاق" onclick="amPopClose()"><img src="../unit-assets/img/popup-close-x.svg" width="16" height="16" alt=""></button>
+      <h1 class="am-pop-title" id="s7-pop-title">تبخّر</h1>
+      <div class="am-pop-copy"><p>الانتقال من الحالة السائلة إلى الحالة الغازية يُسمّى <strong>التبخّر.</strong><br>مثلًا، عندما تجفّ بركة في الشمس، يتبخّر الماء<br>الذي فيها: يتحوّل من سائل إلى بخار ماء<br>ويختلط بالهواء.</p><p class="am-pop-gap"><strong>إذن ما هو الغليان؟</strong><br>عملية انتقال من السائل إلى الغاز، تحدث في كل حجم<br>السائل ويرافقها تكوّن فقاعات بخار تصعد إلى<br>السطح وتنطلق.</p></div>
+      <div class="am-pop-vid am-pop-still"><img loading="lazy" src="assets/img/puddle.jpg?v=2026122402" alt="بركة ماء على الأرض في الشمس، وبخار يتصاعد منها" data-no-zoom></div>
+    </div>
+      </section>
+
+  <section class="screen am-pop am-pop--hot" data-screen="8" id="s8">   <!-- deck 13 -->
+    <div class="am-pop-card" role="dialog" aria-modal="true" aria-labelledby="s8-pop-title">
+      <button type="button" class="am-pop-x" aria-label="إغلاق" onclick="amPopClose()"><img src="../unit-assets/img/popup-close-x.svg" width="16" height="16" alt=""></button>
+      <h1 class="am-pop-title" id="s8-pop-title">انصهار</h1>
+      <div class="am-pop-copy"><p><strong>الانصهار</strong> هو انتقال مادة من الحالة الصلبة<br>إلى الحالة السائلة نتيجة التسخين.</p><p class="am-pop-gap">مثلًا، عندما يسخن مثلّج الأسكيمو، ينصهر ويتحوّل إلى سائل.</p></div>
+      <div class="mu-vid-box am-pop-vid">
+        <video class="mu-vid" id="s8-video" data-src="assets/video/melting.mp4?v=2026122402" data-poster="assets/img/melting-poster.jpg?v=2026122402" preload="none" playsinline muted aria-label="فيديو: مثلّج أسكيمو أحمر ينصهر ويقطر" onclick="muVidToggle(8)" data-no-zoom></video>
+        <button type="button" class="mu-vc" id="s8-vc" aria-label="تشغيل الفيديو" onclick="muVidToggle(8)">
+          <svg class="vc-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          <svg class="vc-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="2" fill="currentColor"/></svg>
+          <svg class="vc-ico-restart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 18.6a6.6 6.6 0 1 0-6.4-8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2.6 9.6h6.6L5.9 14z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </div>
+      </section>
+
+  <section class="screen am-pop am-pop--cold" data-screen="9" id="s9">   <!-- deck 14 -->
+    <div class="am-pop-card" role="dialog" aria-modal="true" aria-labelledby="s9-pop-title">
+      <button type="button" class="am-pop-x" aria-label="إغلاق" onclick="amPopClose()"><img src="../unit-assets/img/popup-close-x.svg" width="16" height="16" alt=""></button>
+      <h1 class="am-pop-title" id="s9-pop-title">ترسّب</h1>
+      <div class="am-pop-copy"><p>انتقال مادة من الحالة الغازية إلى الحالة الصلبة،<br>دون أن تمرّ بالحالة السائلة، يُسمّى <strong>الترسّب</strong>.<br><strong>هذا انتقال نادر نسبيًا.</strong></p><p class="am-pop-gap">مثلًا، <span class="tooltip-word">الصقيع<span class="term-info" tabindex="0" role="button" aria-label="الصقيع هو طبقة رقيقة من بلّورات جليد صغيرة جدًا تتكوّن على الأسطح الباردة."><svg class="term-info-i" aria-hidden="true" width="15" height="15" viewBox="0 0 15 15" fill="none"><rect width="15" height="15" rx="7.5" fill="#019DE5"/><path d="M7.12194 12.3271C6.88994 12.3271 6.69394 12.2931 6.53394 12.2251C6.37794 12.1571 6.26394 12.0631 6.19194 11.9431C6.11994 11.8191 6.09394 11.6731 6.11394 11.5051C6.13394 11.3251 6.16194 11.1051 6.19794 10.8451C6.23794 10.5851 6.27994 10.2931 6.32394 9.9691C6.37194 9.6451 6.42394 9.2951 6.47994 8.9191C6.53594 8.5431 6.58994 8.1511 6.64194 7.7431C6.69794 7.3351 6.75394 6.9191 6.80994 6.4951L6.11394 6.1651L6.19794 5.6911L8.27994 5.3971L8.57394 5.5351L7.78194 10.9951C7.76194 11.1391 7.76994 11.2491 7.80594 11.3251C7.84194 11.3971 7.89994 11.4331 7.97994 11.4331C8.05194 11.4331 8.12994 11.4111 8.21394 11.3671C8.30194 11.3191 8.41394 11.2391 8.54994 11.1271L8.70594 11.4931C8.66194 11.5531 8.57194 11.6491 8.43594 11.7811C8.30394 11.9131 8.12794 12.0371 7.90794 12.1531C7.68794 12.2691 7.42594 12.3271 7.12194 12.3271ZM7.84194 4.5931C7.60594 4.5931 7.40394 4.5051 7.23594 4.3291C7.07194 4.1531 6.99594 3.9471 7.00794 3.7111C7.01994 3.4191 7.11594 3.1731 7.29594 2.9731C7.47994 2.7731 7.72594 2.6731 8.03394 2.6731C8.29794 2.6731 8.50794 2.7591 8.66394 2.9311C8.81994 3.0991 8.89594 3.2931 8.89194 3.5131C8.88794 3.8171 8.79794 4.0731 8.62194 4.2811C8.44594 4.4891 8.18594 4.5931 7.84194 4.5931Z" fill="white"/></svg><span class="term-tooltip" role="tooltip"><strong>الصقيع</strong> هو طبقة رقيقة من بلّورات جليد صغيرة جدًا تتكوّن على الأسطح الباردة.</span></span></span> يتكوّن عندما يتحوّل بخار الماء الذي في الهواء مباشرة<br>إلى بلّورات جليد على سطح بارد جدًا، دون أن يتحوّل أولًا<br>إلى قطرات ماء.</p></div>
+      <div class="mu-vid-box am-pop-vid">
+        <video class="mu-vid" id="s9-video" data-src="assets/video/deposition.mp4?v=2026122402" data-poster="assets/img/deposition-poster.jpg?v=2026122402" preload="none" playsinline muted aria-label="فيديو: امرأة تكشط الصقيع عن زجاج سيارة في الشتاء" onclick="muVidToggle(9)" data-no-zoom></video>
+        <button type="button" class="mu-vc" id="s9-vc" aria-label="تشغيل الفيديو" onclick="muVidToggle(9)">
+          <svg class="vc-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          <svg class="vc-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="2" fill="currentColor"/></svg>
+          <svg class="vc-ico-restart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 18.6a6.6 6.6 0 1 0-6.4-8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2.6 9.6h6.6L5.9 14z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </div>
+      </section>
+
+  <section class="screen am-pop am-pop--cold" data-screen="10" id="s10">   <!-- deck 15 -->
+    <div class="am-pop-card" role="dialog" aria-modal="true" aria-labelledby="s10-pop-title">
+      <button type="button" class="am-pop-x" aria-label="إغلاق" onclick="amPopClose()"><img src="../unit-assets/img/popup-close-x.svg" width="16" height="16" alt=""></button>
+      <h1 class="am-pop-title" id="s10-pop-title">تكاثف</h1>
+      <div class="am-pop-copy"><p>انتقال المادة من الغاز إلى السائل يُسمّى <strong>التكاثف</strong>.</p><p class="am-pop-gap">مثلًا، عندما يصطدم بخار الماء الذي في الهواء بالمرآة<br>الباردة في الحمّام،<br>يبرد ويتحوّل إلى قطرات ماء.</p></div>
+      <div class="mu-vid-box am-pop-vid">
+        <video class="mu-vid" id="s10-video" data-src="assets/video/condensation.mp4?v=2026122402" data-poster="assets/img/condensation-poster.jpg?v=2026122402" preload="none" playsinline muted aria-label="فيديو: امرأة تمسح مرآة مغطّاة بالبخار في الحمّام" onclick="muVidToggle(10)" data-no-zoom></video>
+        <button type="button" class="mu-vc" id="s10-vc" aria-label="تشغيل الفيديو" onclick="muVidToggle(10)">
+          <svg class="vc-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          <svg class="vc-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="2" fill="currentColor"/></svg>
+          <svg class="vc-ico-restart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 18.6a6.6 6.6 0 1 0-6.4-8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2.6 9.6h6.6L5.9 14z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </div>
+      </section>
+
+
+  <!-- ══ S11 - deck slide 16 · TextWithCallout - the closed jar + narration: title + copy right, the jar ("צנצנת עם נוזל")
+       left with the readout bubble, חימום / קירור under it (amSimRun). The "תוצאה" box rises after the first heating and
+       only then המשך opens (notes). ══ -->
+  <section class="screen am-sim" data-screen="11" id="s11">
+    <h1 class="am-sim-title">كتلة المادة وحجمها: ماذا يحدث لهما في الانتقال بين حالات المادة؟</h1>
+    <div class="am-sim-copy">
+      <p><strong>جرّبوا بأنفسكم:</strong><br>على اليسار برطمان مُحكَم الإغلاق (نظام مغلق) فيه ماء.<br>اضغطوا على زر التسخين لتسخّنوا الماء وتشاهدوا انتقاله إلى غاز (بخار)،<br>وانتبهوا إلى ما يحدث لحجم الماء وكتلته.<br>زر التبريد يعيد إلى الحالة الابتدائية.</p>
+      <div class="am-sim-result" aria-live="polite"><audio id="s11b-narration" data-src="assets/audio/narration-s11b.mp3?v=2026122402" preload="none"></audio><button type="button" class="tra-btn tra-btn--inline am-res-tra" id="s11b-audio" aria-label="الاستماع إلى النص" aria-pressed="false" onclick="muReadToggle('11b')"><span class="tra-label" data-play="استماع" data-pause="إيقاف">استماع</span><span class="tra-icon" aria-hidden="true">   <img class="tra-ico-bg" src="../unit-assets/img/audio/circle.svg" alt="">   <img class="tra-ico tra-ico-play" src="../unit-assets/img/audio/play.svg" alt="">   <img class="tra-ico tra-ico-play-h" src="../unit-assets/img/audio/play-hover.svg" alt="">   <img class="tra-ico tra-ico-bar1" src="../unit-assets/img/audio/pause-bar-1.svg" alt="">   <img class="tra-ico tra-ico-bar2" src="../unit-assets/img/audio/pause-bar-1.svg" alt="">   <img class="tra-ico tra-ico-pause-h" src="../unit-assets/img/audio/pause-hover.svg" alt=""></span></button><p><strong>النتيجة:</strong><br>نتيجة التسخين، تحوّل الماء إلى بخار وانتشر في فراغ الوعاء.<br><strong>الكتلة</strong> الكلية للماء <strong>حُفظت</strong> (50 غرامًا، في السائل والبخار معًا).<br>لكن <strong>حجم الماء السائل انخفض</strong> إلى 48 مل.</p></div>
+    </div>
+    <div class="am-sim-stage" data-no-zoom>
+      <div class="am-jar" role="img" aria-label="برطمان زجاجي مغلق بغطاء معدني وفي قاعه ماء">
+        <img loading="lazy" class="am-jar-img" src="assets/img/jar-empty.jpg?v=2026122402" alt="">
+        <svg class="am-jar-water" id="s11-water" viewBox="0 0 800 875" aria-hidden="true">
+          <defs><clipPath id="s11-wclip"><path id="s11-wpath" d=""/></clipPath>
+            <marker id="s11-ahead" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#303030"/></marker></defs>
+          <image href="assets/img/jar-cold.jpg?v=2026122402" width="800" height="875" clip-path="url(#s11-wclip)"/>
+          <ellipse id="s11-sheen" cx="400" cy="625" rx="312" ry="19" fill="#BFEFFF" fill-opacity=".55"/>
+          <line id="s11-arrow-in" x1="34" y1="846" x2="34" y2="625" stroke="#303030" stroke-width="7" marker-end="url(#s11-ahead)"/>
+          <line id="s11-arrow-tick" x1="24" y1="625" x2="80" y2="625" stroke="#303030" stroke-width="3" stroke-dasharray="7 5"/>
+        </svg>
+        <div class="am-vapor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="am-sim-read"><span class="am-sim-mass">كتلة كل الماء: 50 غرامًا</span><span class="am-sim-vol">حجم الماء السائل: <strong><span id="s11-vol" data-v="50">50</span> مل</strong></span></div>
+      <div class="am-sim-btns">
+        <button type="button" class="am-sim-btn am-sim-btn--heat" id="s11-heat" onclick="amSimRun(11, true)">تسخين</button>
+        <button type="button" class="am-sim-btn am-sim-btn--cool" id="s11-cool" disabled onclick="amSimRun(11, false)">تبريد</button>
+      </div>
+      <p class="am-sim-note">*تجربة للتوضيح فقط.</p>
+    </div>
+    <button class="btn-continue" id="s11-continue" disabled onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(4)">رجوع</button>
+  </section>
+
+  <!-- ══ S12 - deck slide 17 · TextWithCallout - the conclusion + the particle jar + narration. The SAME stage rect as
+       S11 (same place across slides); the jar holds a particle canvas (amPart*). ══ -->
+  <section class="screen am-sim am-sim--part" data-screen="12" id="s12">
+    <div class="am-sim-copy">
+      <p>الاستنتاج:<br><strong>عند الانتقال من حالة إلى أخرى</strong><br><strong>في النظام المغلق</strong> (الذي لا تدخل إليه المادة ولا تخرج منه)،<br><strong>الكتلة الكلية تُحفظ،</strong> لكن <strong>حجم المادة يتغيّر عادةً.</strong></p>
+      <p>السبب في ذلك هو أن الجسيمات التي تتكوّن منها المادة لا تختفي ولا تنشأ<br>من جديد (الكتلة تُحفظ).<br>فقط طريقة ترتيبها والمسافات بينها تتغيّر (الحجم يتغيّر).</p>
+      <p><strong>اضغطوا مرة أخرى على زر التسخين وشاهدوا محاكاة لحركة الجسيمات<br>في الانتقال من السائل إلى الغاز.</strong></p>
+    </div>
+    <div class="am-sim-stage" data-no-zoom>
+      <div class="am-jar" role="img" aria-label="برطمان زجاجي مغلق فيه دوائر زرقاء تمثّل جسيمات الماء">
+        <img loading="lazy" class="am-jar-img" src="assets/img/jar-empty.jpg?v=2026122402" alt="">
+        <canvas class="am-jar-canvas" id="s12-canvas" width="800" height="874"></canvas>
+        <img loading="lazy" class="am-jar-img am-jar-front" src="assets/img/jar-empty.jpg?v=2026122402" alt="">
+      </div>
+      <div class="am-sim-btns">
+        <button type="button" class="am-sim-btn am-sim-btn--heat" id="s12-heat" onclick="amSimRun(12, true)">تسخين</button>
+        <button type="button" class="am-sim-btn am-sim-btn--cool" id="s12-cool" disabled onclick="amSimRun(12, false)">تبريد</button>
+      </div>
+      <p class="am-sim-note">*تجربة للتوضيح فقط.<br>هذا ليس الحجم الحقيقي للجسيمات،<br>بل مجرّد تمثيل.</p>
+    </div>
+    <button class="btn-continue" id="s12-continue" disabled onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(11)">رجوع</button>
+  </section>
+
+  <!-- ══ S13 - deck slide 18 · TransitionScreen: title + line centred, the chosen companion centred on the bar line playing
+       its warm-up clip (notes: "גיף - דמות משחקת"). Forward = "שנתחיל?" (the standing transition label; the deck types
+       "קחו אותי לשאלות" - OPEN-QUESTIONS-comp01). ══ -->
+  <section class="screen" data-screen="13" id="s13">
+    <div class="transition-content ts-content p3-top mc-launch">
+      <h1 class="ts-title">ماذا بقي في ذاكرتنا؟</h1>
+      <p class="ts-lead">سؤالان خفيفان للإحماء قبل أن نتقدّم</p>
+    </div>
+    <div class="character-widget p3-char p3-char-centre mc-launch-char" data-no-zoom>
+      <video class="mu-monster" data-char-pose="warmup" autoplay loop muted playsinline preload="auto" aria-label="الشخصية المرافقة تقوم بتمارين إحماء" data-no-zoom></video>
+    </div>
+    <button class="btn-continue" onclick="advanceScreen()">هل نبدأ؟</button>
+    <button class="btn-back" onclick="goTo(12)">رجوع</button>
+  </section>
+
+  <!-- Screens 14-15 (deck 19-20, the two warm-up questions) are generated by quiz-engine.js from questions.js -->
+
+  <!-- Quiz hint overlay - shared, outside all .screen divs -->
+  <div id="quiz-hint-overlay" class="hidden m-popup" role="dialog" aria-modal="true" aria-label="تلميح">
+    <div class="hint-popup">
+      <!-- 07.09: the bulb the hint card was missing. Plain-bulb variant
+           (viewBox 0 0 20.997 27.9988), the one the approved build uses in
+           the card title - deliberately NOT the button's rayed bulb. The
+           text lives in its own span so quizOpenHint() can rewrite it
+           without deleting the icon. -->
+      <h3 class="hint-title"><svg class="hint-title-icon" viewBox="0 0 40 35" fill="none" aria-hidden="true"><path d="M27.3745 4.25047C25.1822 2.12063 22.3177 1.05696 19.3069 1.25356C13.97 1.6014 9.65119 6.02493 9.25901 11.5398C9.01056 15.0358 10.3137 18.3755 12.8373 20.6995C14.2014 21.9572 14.9857 23.7921 14.9857 25.733H17.2754H22.7293H25.019C25.019 23.8224 25.8351 21.9547 27.26 20.6087C29.4937 18.5016 30.7726 15.4996 30.7726 12.3741C30.7726 9.24868 29.5327 6.34503 27.3721 4.24543L27.3745 4.25047ZM20.0012 8.53033C17.955 8.53033 16.2865 10.2544 16.2865 12.3767C16.2865 13.0295 15.7725 13.5613 15.1416 13.5613C14.5107 13.5613 13.9968 13.0295 13.9968 12.3767C13.9968 8.94874 16.6908 6.16104 20.0012 6.16104C20.6369 6.16104 21.1509 6.69287 21.1509 7.34569C21.1509 7.9985 20.6369 8.53033 20.0012 8.53033Z" fill="white"/><path d="M14.9829 30.1913C14.9829 31.2751 15.3824 32.2934 16.1205 33.0622L16.1448 33.0874C16.8902 33.8612 17.884 34.2896 18.9412 34.2896H21.0604C22.12 34.2896 23.1163 33.8637 23.8641 33.0848C24.6094 32.3136 25.0211 31.2852 25.0211 30.1963V27.6758H14.9829V30.1913ZM17.2726 30.0451H22.7265V30.1963C22.7265 30.6525 22.556 31.0886 22.2418 31.4137C21.93 31.7313 21.5013 31.9204 21.0604 31.9204H18.9412C18.5052 31.9204 18.0911 31.7439 17.7793 31.4314L17.7622 31.4112C17.4504 31.0936 17.2726 30.65 17.2726 30.1938V30.0476V30.0451Z" fill="white"/><path d="M38.8568 11.1914H34.7816C34.1482 11.1914 33.6367 11.7232 33.6367 12.3761C33.6367 13.0289 34.1507 13.5607 34.7816 13.5607H38.8568C39.4901 13.5607 40.0016 13.0289 40.0016 12.3761C40.0016 11.7232 39.4877 11.1914 38.8568 11.1914Z" fill="white"/><path d="M6.36734 12.3761C6.36734 11.7207 5.85338 11.1914 5.22249 11.1914H1.14486C0.511531 11.1914 0 11.7232 0 12.3761C0 13.0289 0.513967 13.5607 1.14486 13.5607H5.22005C5.85338 13.5607 6.36491 13.0289 6.36491 12.3761H6.36734Z" fill="white"/><path d="M32.1095 4.79094C32.3361 4.79094 32.565 4.72036 32.7648 4.57669L36.1043 2.15699C36.6232 1.78143 36.7474 1.04291 36.3845 0.506038C36.0215 -0.0308348 35.3078 -0.161902 34.789 0.216177L31.4494 2.63589C30.9306 3.01145 30.8063 3.74996 31.1693 4.28683C31.3909 4.61702 31.7466 4.79346 32.1095 4.79346V4.79094Z" fill="white"/><path d="M7.23672 20.1824L3.89716 22.6021C3.37832 22.9777 3.25409 23.7162 3.61703 24.2531C3.8387 24.5833 4.19433 24.7597 4.55727 24.7597C4.78381 24.7597 5.01278 24.6891 5.21252 24.5454L8.55209 22.1257C9.07093 21.7502 9.19516 21.0117 8.83221 20.4748C8.46927 19.9379 7.75556 19.8068 7.23672 20.1849V20.1824Z" fill="white"/><path d="M36.1042 22.5989L32.7646 20.1792C32.2457 19.8037 31.532 19.9347 31.1691 20.4691C30.8062 21.006 30.9328 21.7445 31.4492 22.12L34.7888 24.5397C34.9885 24.6859 35.2175 24.754 35.444 24.754C35.8045 24.754 36.1602 24.5776 36.3843 24.2474C36.7472 23.7105 36.6206 22.972 36.1042 22.5964V22.5989Z" fill="white"/><path d="M8.5524 2.63409L5.21283 0.214385C4.69399 -0.161174 3.98028 -0.0301066 3.61734 0.504246C3.2544 1.04112 3.38106 1.77963 3.89746 2.15519L7.23703 4.5749C7.43677 4.72109 7.66574 4.78915 7.89228 4.78915C8.25279 4.78915 8.60842 4.61271 8.83252 4.28252C9.19546 3.74565 9.0688 3.00713 8.5524 2.63157V2.63409Z" fill="white"/></svg><span class="hint-title-text"></span></h3>
+      <p class="hint-body"></p>
+      <button class="hint-close-btn" data-label="العودة إلى السؤال" onclick="quizCloseHint()">العودة إلى السؤال</button>
+    </div>
+  </div>
+
+  <!-- Problem-report modal (approved-units pattern; posts to the shared Google Form) -->
+  <div id="report-modal" class="report-modal-overlay m-popup" hidden role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="report-modal-box">
+      <button class="report-close-btn" onclick="tryCloseReportModal()" aria-label="إغلاق">&#10005;</button>
+      <h2 class="report-modal-title" id="report-modal-title">التبليغ عن مشكلة</h2>
+      <p class="report-modal-body">هل هناك شيء غير واضح أو لا يعمل كما يجب؟ أخبرونا بما حدث كي نعالجه.</p>
+      <div class="report-field">
+        <label class="report-label" for="report-type">ما نوع المشكلة؟ <span class="required-star">*</span></label>
+        <select class="report-select" id="report-type">
+          <option value="" disabled selected>اختاروا نوع المشكلة</option>
+          <option value="technical">عطل تقني أو شيء ما لا يعمل</option>
+          <option value="unclear">هناك شيء لا أفهمه</option>
+          <option value="other">آخر</option>
+        </select>
+      </div>
+      <div class="report-field">
+        <label class="report-label" for="report-text">ماذا حدث؟ <span class="required-star">*</span></label>
+        <textarea class="report-textarea" id="report-text" maxlength="250" rows="4" placeholder="صِفوا المشكلة..."></textarea>
+        <span class="report-char-count" id="report-char-count">0 / 250</span>
+      </div>
+      <p class="report-error" id="report-error" hidden>يرجى اختيار نوع المشكلة ووصف ما حدث.</p>
+      <div class="report-actions">
+        <button class="report-submit-btn" onclick="submitReport()">إرسال</button>
+        <button class="report-cancel-btn" onclick="tryCloseReportModal()">إلغاء</button>
+      </div>
+      <div class="report-thanks" id="report-thanks" hidden>
+        <p>شكرًا! تم إرسال التبليغ. سنعالجه قريبًا.</p>
+        <button class="report-submit-btn" onclick="forceCloseReportModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+  <div id="report-confirm-modal" class="report-modal-overlay m-popup" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="report-modal-box report-confirm-box">
+      <h2 class="report-modal-title" id="confirm-modal-title">هل أنتم متأكدون؟</h2>
+      <p class="report-modal-body">إذا ضغطتم على «إغلاق النافذة» فلن يتم إرسال التبليغ.</p>
+      <div class="report-actions">
+        <button class="report-cancel-btn" onclick="forceCloseReportModal()">إغلاق النافذة</button>
+        <button class="report-submit-btn" onclick="backToReportForm()">أريد التبليغ</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+  
+  <script src="../unit-js/10-identity.js?v=2026122402"></script>
+  <script src="../unit-js/20-xapi.js?v=2026122402"></script>
+  <script src="../unit-js/40-resume.js?v=2026122402"></script>
+  <script src="../unit-js/50-loader.js?v=2026122402"></script>
+  <script src="script.js?v=2026122402"></script>
+  <script src="../unit-js/motion.js?v=2026122402"></script>
+  <script src="../unit-js/quiz-engine.js?v=2026122402"></script>
+  <script src="../unit-js/questions.js?v=2026122402"></script>
+  <script src="../unit-js/unit.js?v=2026122402"></script>
+  <script src="../unit-js/report-modal.js?v=2026122402"></script>
+  <script src="../unit-js/engine.js?v=2026122402"></script>
+  <script src="../unit-js/70-platform.js?v=2026122402"></script>
+  <script src="../unit-js/90-boot.js?v=2026122402"></script>
+</body>
+</html>

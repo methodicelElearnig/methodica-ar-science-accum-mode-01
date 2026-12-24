@@ -1,0 +1,509 @@
+{
+ "_about": "Largest boxes each raster image and clip is DRAWN in, design px (1280x720 grid), measured 2026-12-20 by _test/measure-boxes.js at 1280x710 and 1024x768, both companions, every screen 0-56 entered with goTo(n), hidden dialogs shown, both end outcomes. Zoom targets keep their natural size. Converted by boxes-from-raw.py.",
+ "beetle.mp4": [
+  [
+   720,
+   405
+  ]
+ ],
+ "bottle-frozen.png": [
+  [
+   62,
+   184
+  ]
+ ],
+ "bottle.png": [
+  [
+   62,
+   184
+  ]
+ ],
+ "class-claims.jpg": [
+  [
+   441,
+   294
+  ]
+ ],
+ "closing.jpg": [
+  [
+   1280,
+   636
+  ],
+  [
+   1280,
+   886
+  ]
+ ],
+ "clouds.mp4": [
+  [
+   720,
+   405
+  ]
+ ],
+ "coffee.mp4": [
+  [
+   720,
+   405
+  ]
+ ],
+ "coffee.png": [
+  [
+   58,
+   34
+  ]
+ ],
+ "condensation.mp4": [
+  [
+   488,
+   275
+  ]
+ ],
+ "deposition.mp4": [
+  [
+   488,
+   275
+  ]
+ ],
+ "end-lose.jpg": [
+  [
+   1280,
+   636
+  ],
+  [
+   1280,
+   886
+  ]
+ ],
+ "end-win.jpg": [
+  [
+   1280,
+   720
+  ],
+  [
+   1280,
+   636
+  ],
+  [
+   1280,
+   886
+  ]
+ ],
+ "factory-wave.jpg": [
+  [
+   1280,
+   636
+  ],
+  [
+   1280,
+   886
+  ]
+ ],
+ "factory.jpg": [
+  [
+   1280,
+   636
+  ],
+  [
+   1280,
+   886
+  ]
+ ],
+ "freezer.png": [
+  [
+   340,
+   304
+  ]
+ ],
+ "freezing.mp4": [
+  [
+   488,
+   275
+  ]
+ ],
+ "frozen-bottle.jpg": [
+  [
+   318,
+   477
+  ]
+ ],
+ "glass.mp4": [
+  [
+   720,
+   405
+  ]
+ ],
+ "grey-advanced.mp4": [
+  [
+   472,
+   300
+  ]
+ ],
+ "grey-cheer.mp4": [
+  [
+   359,
+   336
+  ]
+ ],
+ "grey-peak.mp4": [
+  [
+   311,
+   280
+  ]
+ ],
+ "grey-practice.mp4": [
+  [
+   515,
+   300
+  ]
+ ],
+ "grey-select.mp4": [
+  [
+   182,
+   171
+  ]
+ ],
+ "grey-workout.mp4": [
+  [
+   375,
+   336
+  ]
+ ],
+ "iron.jpg": [
+  [
+   384,
+   266
+  ]
+ ],
+ "jar-empty.jpg": [
+  [
+   300,
+   328
+  ]
+ ],
+ "lab-melting.jpg": [
+  [
+   620,
+   341
+  ]
+ ],
+ "landscape.jpg": [
+  [
+   880,
+   392
+  ]
+ ],
+ "laundry.mp4": [
+  [
+   720,
+   405
+  ]
+ ],
+ "lava.mp4": [
+  [
+   720,
+   405
+  ]
+ ],
+ "melting.mp4": [
+  [
+   488,
+   275
+  ]
+ ],
+ "menu.jpg": [
+  [
+   448,
+   596
+  ]
+ ],
+ "nim-cold.jpg": [
+  [
+   869,
+   489
+  ]
+ ],
+ "nim-hot.jpg": [
+  [
+   869,
+   489
+  ]
+ ],
+ "nitrogen.jpg": [
+  [
+   384,
+   266
+  ]
+ ],
+ "puddle.jpg": [
+  [
+   488,
+   275
+  ]
+ ],
+ "scale.png": [
+  [
+   270,
+   140
+  ]
+ ],
+ "state-gas.png": [
+  [
+   58,
+   66
+  ],
+  [
+   42,
+   48
+  ]
+ ],
+ "state-liquid.png": [
+  [
+   34,
+   47
+  ],
+  [
+   26,
+   36
+  ]
+ ],
+ "state-solid.png": [
+  [
+   62,
+   50
+  ],
+  [
+   44,
+   35
+  ]
+ ],
+ "story.jpg": [
+  [
+   1280,
+   636
+  ],
+  [
+   1280,
+   886
+  ]
+ ],
+ "strawberry.png": [
+  [
+   55,
+   34
+  ]
+ ],
+ "waiter.jpg": [
+  [
+   1280,
+   636
+  ],
+  [
+   1280,
+   886
+  ]
+ ],
+ "water.jpg": [
+  [
+   384,
+   266
+  ]
+ ],
+ "wheel-advanced.mp4": [
+  [
+   496,
+   300
+  ]
+ ],
+ "wheel-cheer.mp4": [
+  [
+   300,
+   336
+  ]
+ ],
+ "wheel-peak.mp4": [
+  [
+   461,
+   280
+  ]
+ ],
+ "wheel-practice.mp4": [
+  [
+   255,
+   300
+  ]
+ ],
+ "wheel-select.mp4": [
+  [
+   182,
+   171
+  ]
+ ],
+ "wheel-warmup.mp4": [
+  [
+   337,
+   336
+  ]
+ ],
+ "wing.mp4": [
+  [
+   720,
+   405
+  ]
+ ],
+ "character-wheel.png": [
+  [
+   182,
+   171
+  ]
+ ],
+ "character-grey.png": [
+  [
+   182,
+   171
+  ]
+ ],
+ "jar-cold.jpg": [
+  [
+   300,
+   328
+  ]
+ ],
+ "grey-select-poster.jpg": [
+  [
+   182,
+   171
+  ]
+ ],
+ "wheel-select-poster.jpg": [
+  [
+   182,
+   171
+  ]
+ ],
+ "freezing-poster.jpg": [
+  [
+   488,
+   275
+  ]
+ ],
+ "melting-poster.jpg": [
+  [
+   488,
+   275
+  ]
+ ],
+ "deposition-poster.jpg": [
+  [
+   488,
+   275
+  ]
+ ],
+ "condensation-poster.jpg": [
+  [
+   488,
+   275
+  ]
+ ],
+ "wheel-warmup-poster.jpg": [
+  [
+   337,
+   336
+  ]
+ ],
+ "clouds-poster.jpg": [
+  [
+   720,
+   405
+  ]
+ ],
+ "lava-poster.jpg": [
+  [
+   720,
+   405
+  ]
+ ],
+ "beetle-poster.jpg": [
+  [
+   720,
+   405
+  ]
+ ],
+ "coffee-poster.jpg": [
+  [
+   720,
+   405
+  ]
+ ],
+ "wing-poster.jpg": [
+  [
+   720,
+   405
+  ]
+ ],
+ "laundry-poster.jpg": [
+  [
+   720,
+   405
+  ]
+ ],
+ "glass-poster.jpg": [
+  [
+   720,
+   405
+  ]
+ ],
+ "wheel-practice-poster.jpg": [
+  [
+   255,
+   300
+  ]
+ ],
+ "wheel-cheer-poster.jpg": [
+  [
+   300,
+   336
+  ]
+ ],
+ "wheel-advanced-poster.jpg": [
+  [
+   496,
+   300
+  ]
+ ],
+ "wheel-peak-poster.jpg": [
+  [
+   461,
+   280
+  ]
+ ],
+ "grey-workout-poster.jpg": [
+  [
+   375,
+   336
+  ]
+ ],
+ "grey-practice-poster.jpg": [
+  [
+   515,
+   300
+  ]
+ ],
+ "grey-cheer-poster.jpg": [
+  [
+   359,
+   336
+  ]
+ ],
+ "grey-advanced-poster.jpg": [
+  [
+   472,
+   300
+  ]
+ ],
+ "grey-peak-poster.jpg": [
+  [
+   311,
+   280
+  ]
+ ]
+}

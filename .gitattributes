@@ -1,0 +1,20 @@
+# Line endings, pinned so every clone agrees (same policy as methodica-math-central-tendency-01 /
+# methodica-science-materials-climate-02). Text is LF in the index and in the working tree on Windows,
+# so packages are byte-identical from any machine.
+
+* text=auto eol=lf
+
+*.woff2 binary
+*.ttf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.mp3   binary
+*.mp4   binary
+*.pptx  binary
+*.pdf   binary
+
+*.svg   text eol=lf
+*.json  text eol=lf

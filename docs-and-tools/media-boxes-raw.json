@@ -1,0 +1,819 @@
+{
+ "grey-select.mp4": {
+  "boxes": {
+   "182x171": [
+    0
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   554,
+   801
+  ]
+ },
+ "wheel-select.mp4": {
+  "boxes": {
+   "182x171": [
+    0
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   790
+  ]
+ },
+ "menu.jpg": {
+  "boxes": {
+   "448x596": [
+    2
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1087,
+   1447
+  ]
+ },
+ "ripple-ring-1.svg": {
+  "boxes": {
+   "110x110": [
+    2,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    42
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   120,
+   120
+  ]
+ },
+ "ripple-ring-2.svg": {
+  "boxes": {
+   "31x31": [
+    2,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    42
+   ],
+   "50x50": [
+    15,
+    29,
+    31,
+    36,
+    44,
+    46,
+    52
+   ],
+   "47x47": [
+    45
+   ],
+   "49x49": [
+    45
+   ],
+   "48x48": [
+    45
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   28,
+   28
+  ]
+ },
+ "hand.svg": {
+  "boxes": {
+   "28x33": [
+    2,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    42
+   ],
+   "25x29": [
+    15,
+    29,
+    31,
+    36,
+    44,
+    45,
+    46,
+    52
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   28,
+   33
+  ]
+ },
+ "waiter.jpg": {
+  "boxes": {
+   "1280x636": [
+    3
+   ],
+   "1280x886": [
+    3
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1672,
+   941
+  ]
+ },
+ "circle.svg": {
+  "boxes": {
+   "21x21": [
+    3,
+    4,
+    11,
+    12,
+    16,
+    41,
+    42,
+    48,
+    50,
+    52
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   21,
+   21
+  ]
+ },
+ "play.svg": {
+  "boxes": {
+   "10x12": [
+    3,
+    4,
+    11,
+    12,
+    16,
+    41,
+    42,
+    48,
+    50,
+    52
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   10,
+   12
+  ]
+ },
+ "state-solid.png": {
+  "boxes": {
+   "62x50": [
+    4
+   ],
+   "44x35": [
+    16,
+    25
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   200,
+   161
+  ]
+ },
+ "state-liquid.png": {
+  "boxes": {
+   "34x47": [
+    4
+   ],
+   "26x36": [
+    16,
+    25
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   145,
+   200
+  ]
+ },
+ "state-gas.png": {
+  "boxes": {
+   "58x66": [
+    4
+   ],
+   "42x48": [
+    16,
+    25
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   175,
+   200
+  ]
+ },
+ "popup-close-x.svg": {
+  "boxes": {
+   "16x16": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   16,
+   16
+  ]
+ },
+ "freezing.mp4": {
+  "boxes": {
+   "488x275": [
+    5
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "puddle.jpg": {
+  "boxes": {
+   "488x275": [
+    7
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1100,
+   734
+  ]
+ },
+ "melting.mp4": {
+  "boxes": {
+   "488x275": [
+    8
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "deposition.mp4": {
+  "boxes": {
+   "488x275": [
+    9
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "condensation.mp4": {
+  "boxes": {
+   "488x275": [
+    10
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "jar-empty.jpg": {
+  "boxes": {
+   "300x328": [
+    11,
+    12
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   875
+  ]
+ },
+ "wheel-warmup.mp4": {
+  "boxes": {
+   "337x336": [
+    13
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   722,
+   720
+  ]
+ },
+ "nim-cold.jpg": {
+  "boxes": {
+   "869x489": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1400,
+   788
+  ]
+ },
+ "nim-hot.jpg": {
+  "boxes": {
+   "869x489": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1400,
+   788
+  ]
+ },
+ "clouds.mp4": {
+  "boxes": {
+   "720x405": [
+    17
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "lava.mp4": {
+  "boxes": {
+   "720x405": [
+    18
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "beetle.mp4": {
+  "boxes": {
+   "720x405": [
+    19
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "coffee.mp4": {
+  "boxes": {
+   "720x405": [
+    20
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "wing.mp4": {
+  "boxes": {
+   "720x405": [
+    21
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   768,
+   432
+  ]
+ },
+ "laundry.mp4": {
+  "boxes": {
+   "720x405": [
+    22
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "glass.mp4": {
+  "boxes": {
+   "720x405": [
+    23
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   960,
+   540
+  ]
+ },
+ "end-win.jpg": {
+  "boxes": {
+   "1280x720": [
+    24
+   ],
+   "1280x636": [
+    25
+   ],
+   "1280x886": [
+    25
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1672,
+   941
+  ]
+ },
+ "end-lose.jpg": {
+  "boxes": {
+   "1280x636": [
+    25
+   ],
+   "1280x886": [
+    25
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1672,
+   941
+  ]
+ },
+ "wheel-practice.mp4": {
+  "boxes": {
+   "255x300": [
+    26
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   596,
+   702
+  ]
+ },
+ "landscape.jpg": {
+  "boxes": {
+   "880x392": [
+    27
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1760,
+   784
+  ]
+ },
+ "wheel-cheer.mp4": {
+  "boxes": {
+   "300x336": [
+    30
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   714,
+   800
+  ]
+ },
+ "lab-melting.jpg": {
+  "boxes": {
+   "620x341": [
+    32
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1240,
+   681
+  ]
+ },
+ "wheel-advanced.mp4": {
+  "boxes": {
+   "496x300": [
+    34
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   484
+  ]
+ },
+ "iron.jpg": {
+  "boxes": {
+   "384x266": [
+    35
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   554
+  ]
+ },
+ "water.jpg": {
+  "boxes": {
+   "384x266": [
+    35
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   554
+  ]
+ },
+ "nitrogen.jpg": {
+  "boxes": {
+   "384x266": [
+    35
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   554
+  ]
+ },
+ "class-claims.jpg": {
+  "boxes": {
+   "441x294": [
+    39
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1100,
+   733
+  ]
+ },
+ "wheel-peak.mp4": {
+  "boxes": {
+   "461x280": [
+    40,
+    49
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   486
+  ]
+ },
+ "factory.jpg": {
+  "boxes": {
+   "1280x636": [
+    41
+   ],
+   "1280x886": [
+    41
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1672,
+   941
+  ]
+ },
+ "coffee.png": {
+  "boxes": {
+   "58x34": [
+    46
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   240,
+   141
+  ]
+ },
+ "strawberry.png": {
+  "boxes": {
+   "55x34": [
+    46
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   240,
+   149
+  ]
+ },
+ "factory-wave.jpg": {
+  "boxes": {
+   "1280x636": [
+    48
+   ],
+   "1280x886": [
+    48
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1774,
+   887
+  ]
+ },
+ "story.jpg": {
+  "boxes": {
+   "1280x636": [
+    50
+   ],
+   "1280x886": [
+    50
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1778,
+   885
+  ]
+ },
+ "frozen-bottle.jpg": {
+  "boxes": {
+   "318x477": [
+    51
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   740,
+   1110
+  ]
+ },
+ "freezer.png": {
+  "boxes": {
+   "340x304": [
+    52
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   593,
+   531
+  ]
+ },
+ "scale.png": {
+  "boxes": {
+   "270x140": [
+    52
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   491,
+   255
+  ]
+ },
+ "bottle.png": {
+  "boxes": {
+   "62x184": [
+    52
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   235,
+   700
+  ]
+ },
+ "bottle-frozen.png": {
+  "boxes": {
+   "62x184": [
+    52
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   235,
+   700
+  ]
+ },
+ "closing.jpg": {
+  "boxes": {
+   "1280x636": [
+    56
+   ],
+   "1280x886": [
+    56
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   1777,
+   885
+  ]
+ },
+ "grey-workout.mp4": {
+  "boxes": {
+   "375x336": [
+    13
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   716
+  ]
+ },
+ "grey-practice.mp4": {
+  "boxes": {
+   "515x300": [
+    26
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   466
+  ]
+ },
+ "grey-cheer.mp4": {
+  "boxes": {
+   "359x336": [
+    30
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   748
+  ]
+ },
+ "grey-advanced.mp4": {
+  "boxes": {
+   "472x300": [
+    34
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   508
+  ]
+ },
+ "grey-peak.mp4": {
+  "boxes": {
+   "311x280": [
+    40,
+    49
+   ]
+  },
+  "zoom": false,
+  "nat": [
+   800,
+   720
+  ]
+ }
+}
