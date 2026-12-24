@@ -3933,7 +3933,7 @@
       </trans-unit>
       <trans-unit id="01-01-01-001">
         <source>ברוכות הבאות וברוכים הבאים&lt;br&gt;למסעדת "מה המצב (צבירה)"</source>
-        <target>أهلًا وسهلًا&lt;br&gt;بكنّ وبكم في مطعم «ما الحالة؟ (حالة المادة)»</target>
+        <target>أهلًا وسهلًا بكم في مطعم «حالة المادة»</target>
         <note from="screen-id">01-01-01</note>
         <note from="element-role">main-heading</note>
         <note from="source-location">methodica-science-accum-mode-01-01/index.html:66</note>

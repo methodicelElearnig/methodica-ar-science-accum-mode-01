@@ -17,7 +17,7 @@ var XAPI_COMP_SLUG     = 'methodica-science-accum-mode-01-01';
 var XAPI_COMP_ID       = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';     // must equal metadata `id`
 /* ?v= = the pages' ?v= (bump both together): the CDN (CloudFront) caches a copy per Accept-Encoding, and a stale copy of
    a fixed address outlived a metadata re-upload by hours (central-tendency-01, 14.12.26); the library just fetch()es this */
-var XAPI_METADATA_FILE = '../metadata/methodica-science-accum-mode-01-01.json?v=2026122402';
+var XAPI_METADATA_FILE = '../metadata/methodica-science-accum-mode-01-01.json?v=2026122403';
 
 /* ═══════════════════ the catalogue map (metadata/methodica-science-accum-mode-01-01.json) ═══════════════════
    Read by the platform layer (../unit-js/20-xapi.js, 70-platform.js) at CALL time. `var`, never const/let.
